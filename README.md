@@ -102,11 +102,9 @@ Then set `vpn_entity: sensor.nas_vpn` on the card. The token file holds a Home A
 
 "Connected" means Gluetun's own health check is passing. It isn't a separate test from outside your network.
 
-## Want one designed for your server?
+## Want a bigger card?
 
-This card stays simple on purpose. If you'd like it to match your actual case, with extra detail such as gauges, charts and per-core CPU, I can [design one for your own server](https://mymediabuild.uk/custom-home-assistant-cards/).
-
-![An example custom design with 12 vertical bays, open empty bays, drive hours, a CPU gauge with per-thread bars, a memory chart, a network graph and a VPN radar](images/custom-example.png)
+This card stays simple on purpose. **NAS Bays Full** is the bigger design, with taller drive bays, a CPU gauge with a bar for each thread, a memory chart, an hour of network traffic and an optional VPN panel. It's a free download, like everything on the site: see the [guide page](https://mymediabuild.uk/home-assistant-truenas-card/#nas-bays-full).
 
 ## Good to know
 
