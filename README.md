@@ -4,11 +4,15 @@
 
 A simple Home Assistant card for your TrueNAS server: your drives across the top, then CPU, memory, network and your pools, on one screen. It only reads from the NAS. Nothing on the card can change anything.
 
+📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-truenas-card/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+
+[![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-nas-bays&category=integration)
+
 ![The NAS Bays card with 12 drive bays, CPU, memory, network, VPN, backups and two pools](images/card.png)
 
 > **Beta (0.4.5).** It runs every day on my own server with TrueNAS 27 RC.1 and Home Assistant 2026.10. It needs TrueNAS 25.10 or newer. 25.10 has been confirmed by a user (the snapshot count isn't available there); I haven't tried the versions in between. If you do, please [open an issue](https://github.com/spikey1965/ha-nas-bays/issues) with what works and what doesn't.
 
-## What it shows
+## What it does
 
 - **Drives:** up to 12 bays across the top with health, temperature, size and the end of the serial. Tap one for its details.
 - **CPU, memory and network:** the current figures and simple bars.
@@ -34,7 +38,7 @@ Please don't use your admin account. With a read-only account, nothing in Home A
 
 Or in HACS, open the three-dot menu → **Custom repositories**, paste this repository's address and choose the type **Integration**. Then download **NAS Bays for TrueNAS** and restart Home Assistant.
 
-**Manual:** copy `custom_components/nas_bays` to your `config/custom_components` folder and restart Home Assistant.
+**By hand:** copy `custom_components/nas_bays` to your `config/custom_components` folder and restart Home Assistant.
 
 ### 3. Connect it
 
@@ -113,6 +117,9 @@ This card stays simple on purpose. **NAS Bays Full** is the bigger design, with 
 - Figures update every 30 seconds, so it isn't live to the second.
 - Network speeds add up all ports that have a link.
 - The translations are machine-made, and messages from TrueNAS itself stay in English. Spotted a wrong word? Please [open an issue](https://github.com/spikey1965/ha-nas-bays/issues).
-- TrueNAS is a trademark of its owner. This project isn't connected to or endorsed by iXsystems.
 
 Guide: [mymediabuild.uk](https://mymediabuild.uk/home-assistant-truenas-card/) · [Report a problem](https://github.com/spikey1965/ha-nas-bays/issues) · [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+
+## Licence
+
+MIT. TrueNAS is a trademark of its owner. This project isn't connected to or endorsed by iXsystems.
