@@ -1,5 +1,7 @@
 # NAS Bays for TrueNAS
 
+[![Validate](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml) [![Hassfest](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-nas-bays)](https://github.com/spikey1965/ha-nas-bays/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+
 A simple Home Assistant card for your TrueNAS server: your drives across the top, then CPU, memory, network and your pools, on one screen. It only reads from the NAS. Nothing on the card can change anything.
 
 ![The NAS Bays card with 12 drive bays, CPU, memory, network, VPN, backups and two pools](images/card.png)
