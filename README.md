@@ -2,9 +2,9 @@
 
 [![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Validate](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml) [![Hassfest](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-nas-bays)](https://github.com/spikey1965/ha-nas-bays/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
-A simple Home Assistant card for your TrueNAS server: your drives across the top, then CPU, memory, network and your pools, on one screen. It only reads from the NAS. Nothing on the card can change anything.
+A simple Home Assistant card for your TrueNAS server: your drives across the top, then CPU, memory, network and your pools, on one screen. It only reads from the NAS, so nothing on the card can change anything.
 
-📖 [Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-truenas-card/) · ☕ [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
+[Step-by-step guide and live demo](https://mymediabuild.uk/home-assistant-truenas-card/) · [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
 
 [![Open your Home Assistant instance and open a repository inside the Home Assistant Community Store.](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-nas-bays&category=integration)
 
@@ -15,7 +15,7 @@ A simple Home Assistant card for your TrueNAS server: your drives across the top
 ## What it does
 
 - **Drives:** up to 12 bays across the top with health, temperature, size and the end of the serial. Tap one for its details.
-- **CPU, memory and network:** the current figures and simple bars.
+- **CPU, memory and network:** current figures with simple bars.
 - **Pools:** status, how full, free space and the last scrub. It warns when a pool fills up or a scrub is overdue.
 - **Backups:** the last snapshot, and whether replication, cloud or rsync tasks are set up and working. The line only appears if you have backup tasks.
 - **8 languages:** English, Deutsch, Français, Italiano, Español, Nederlands, Polski and Português. It follows Home Assistant's language, or you can pick one.
@@ -116,7 +116,7 @@ This card stays simple on purpose. **NAS Bays Full** is the bigger design, with 
 
 - Figures update every 30 seconds, so it isn't live to the second.
 - Network speeds add up all ports that have a link.
-- The translations are machine-made, and messages from TrueNAS itself stay in English. Spotted a wrong word? Please [open an issue](https://github.com/spikey1965/ha-nas-bays/issues).
+- The translations are machine-made, and messages from TrueNAS itself stay in English. If you spot a wrong word, please [open an issue](https://github.com/spikey1965/ha-nas-bays/issues).
 
 Guide: [mymediabuild.uk](https://mymediabuild.uk/home-assistant-truenas-card/) · [Report a problem](https://github.com/spikey1965/ha-nas-bays/issues) · [Buy me a coffee](https://buymeacoffee.com/bobgreggr)
 
