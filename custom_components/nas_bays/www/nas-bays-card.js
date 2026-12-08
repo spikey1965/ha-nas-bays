@@ -1,4 +1,4 @@
-/* NAS Bays card for Home Assistant. Read-only: nothing on this card can change the NAS. MIT licence. */
+/* NAS Bays card for Home Assistant. Read-only: nothing on this card can change the NAS. GPL-3.0-or-later licence. */
 (() => {
 const VERSION = "0.4.6";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));

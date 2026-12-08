@@ -122,4 +122,4 @@ Guide: [mymediabuild.uk](https://mymediabuild.uk/home-assistant-truenas-card/) Â
 
 ## Licence
 
-MIT. TrueNAS is a trademark of its owner. This project isn't connected to or endorsed by iXsystems.
+GPL-3.0-or-later, see [LICENSE](LICENSE). Copyright (C) 2026 My Media Build. Up to and including v0.4.6 it was released under the MIT licence. TrueNAS is a trademark of its owner. This project isn't connected to or endorsed by iXsystems.
