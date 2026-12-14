@@ -1,6 +1,6 @@
 # NAS Bays for TrueNAS
 
-[![HACS Custom](https://img.shields.io/badge/HACS-Custom-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/docs/faq/custom_repositories/) [![Validate](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml) [![Hassfest](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-nas-bays)](https://github.com/spikey1965/ha-nas-bays/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
+[![HACS Default](https://img.shields.io/badge/HACS-Default-41BDF5?logo=homeassistantcommunitystore&logoColor=white)](https://hacs.xyz/) [![Validate](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/validate.yml) [![Hassfest](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml/badge.svg?branch=main)](https://github.com/spikey1965/ha-nas-bays/actions/workflows/hassfest.yml) [![Release](https://img.shields.io/github/v/release/spikey1965/ha-nas-bays)](https://github.com/spikey1965/ha-nas-bays/releases/latest) [![Buy me a coffee](https://img.shields.io/badge/Buy%20me%20a%20coffee-support-FFDD00?logo=buymeacoffee&logoColor=black)](https://buymeacoffee.com/bobgreggr)
 
 A simple Home Assistant card for your TrueNAS server: your drives across the top, then CPU, memory, network and your pools, on one screen. It only reads from the NAS, so nothing on the card can change anything.
 
@@ -32,11 +32,13 @@ Please don't use your admin account. With a read-only account, nothing in Home A
 
 ### 2. Install the integration
 
-**HACS (recommended):**
+**HACS (recommended):** NAS Bays is in the default HACS list. Open HACS, search for **NAS Bays for TrueNAS**, download it and restart Home Assistant.
+
+Or click the button, which opens it in HACS for you:
 
 [![Open your Home Assistant instance and open this repository in HACS](https://my.home-assistant.io/badges/hacs_repository.svg)](https://my.home-assistant.io/redirect/hacs_repository/?owner=spikey1965&repository=ha-nas-bays&category=integration)
 
-Or in HACS, open the three-dot menu → **Custom repositories**, paste this repository's address and choose the type **Integration**. Then download **NAS Bays for TrueNAS** and restart Home Assistant.
+If your HACS doesn't find it yet, add it by link: three-dot menu → **Custom repositories**, paste `https://github.com/spikey1965/ha-nas-bays` and choose the type **Integration**.
 
 **By hand:** copy `custom_components/nas_bays` to your `config/custom_components` folder and restart Home Assistant.
 
