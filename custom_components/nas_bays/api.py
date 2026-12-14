@@ -21,6 +21,18 @@ class TrueNASAuthError(TrueNASError):
     """The API key was refused."""
 
 
+class TrueNASApiError(TrueNASError):
+    """The NAS answered a call with an error (as opposed to not answering at all)."""
+
+    def __init__(self, message: str, errname: str = "") -> None:
+        super().__init__(message)
+        self.errname = errname
+
+
+# errors TrueNAS gives for a key it won't accept; anything else (timeouts, lost connections, a NAS still starting) is not about the key
+AUTH_ERRNAMES = {"EACCES", "EPERM", "ENOTAUTHENTICATED"}
+
+
 class TrueNASSSLError(TrueNASError):
     """The NAS certificate could not be verified."""
 
@@ -57,9 +69,14 @@ class TrueNASClient:
         self._reader = asyncio.create_task(self._read())
         try:
             ok = await self.call("auth.login_with_api_key", self._key)
-        except TrueNASError as err:
+        except TrueNASApiError as err:
             await self.close()
-            raise TrueNASAuthError(str(err)) from err
+            if err.errname in AUTH_ERRNAMES:
+                raise TrueNASAuthError(str(err)) from err
+            raise
+        except TrueNASError:
+            await self.close()   # no answer or connection lost: the coordinator retries, the key is not blamed
+            raise
         if ok is not True:
             await self.close()
             raise TrueNASAuthError("API key refused")
@@ -112,7 +129,7 @@ class TrueNASClient:
                     if fut and not fut.done():
                         if "error" in data:
                             err = data["error"]
-                            fut.set_exception(TrueNASError(f"{self._methods.get(req, '?')}: {err.get('message')}: {(err.get('data') or {}).get('reason', '')}"))
+                            fut.set_exception(TrueNASApiError(f"{self._methods.get(req, '?')}: {err.get('message')}: {(err.get('data') or {}).get('reason', '')}", str((err.get("data") or {}).get("errname") or "")))
                         else:
                             fut.set_result(data.get("result"))
                 elif data.get("method") == "collection_update":
