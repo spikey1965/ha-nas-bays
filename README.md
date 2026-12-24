@@ -51,6 +51,8 @@ If your HACS doesn't find it yet, add it by link: three-dot menu → **Custom re
 
 ### 4. Add the card
 
+The card is only available once step 3 is done. **Refresh the page first** (in the phone app, close it fully and open it again). A page that was open before you connected the NAS doesn't know about the card yet, and shows "Custom element doesn't exist".
+
 **Edit dashboard → Add card → NAS Bays**, or use this YAML. The integration provides the card, so there's nothing else to install.
 
 ```yaml

@@ -1,6 +1,6 @@
 /* NAS Bays card for Home Assistant. Read-only: nothing on this card can change the NAS. GPL-3.0-or-later licence. */
 (() => {
-const VERSION = "0.4.7";
+const VERSION = "0.4.8";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
 const fmt = (v, d = 1) => (v == null ? "–" : (+v).toFixed(d));
@@ -316,6 +316,7 @@ class NasBaysCard extends HTMLElement {
         this._render();
       });
     }
+    if (this._hass && this._cfg) this._render();   // hass can arrive before the card is on the page; don't wait for the next update
   }
 
   /* Standard layout: 12 bays across the top. TrueNAS can't see physical positions, so drives fill the bays in order

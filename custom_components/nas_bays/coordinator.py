@@ -112,6 +112,12 @@ def backup_summary(raw: dict) -> dict:
     }
 
 
+def alert_serial(alert: dict) -> str | None:
+    """The disk an alert is about. TrueNAS sends args as a dict for some alerts and as plain text for others."""
+    args = alert.get("args")
+    return args.get("serial") if isinstance(args, dict) else None
+
+
 def build_model(raw: dict, realtime: dict) -> dict:
     """Pure function: raw API answers in, the integration's data model out."""
     info = raw.get("info") or {}
@@ -142,7 +148,7 @@ def build_model(raw: dict, realtime: dict) -> dict:
         if not serial:
             continue
         place = where.get(disk.get("name"), {})
-        issues = [a for a in alerts if serial == (a.get("args") or {}).get("serial") or serial in (a.get("formatted") or "")]
+        issues = [a for a in alerts if serial == alert_serial(a) or serial in (a.get("formatted") or "")]
         errors = sum(place.get(k, 0) or 0 for k in ("read_errors", "write_errors", "checksum_errors"))
         state = place.get("state")
         if any(a.get("level") in BAD_LEVELS for a in issues) or (state and state != "ONLINE"):
