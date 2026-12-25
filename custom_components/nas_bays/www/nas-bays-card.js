@@ -1,8 +1,12 @@
 /* NAS Bays card for Home Assistant. Read-only: nothing on this card can change the NAS. GPL-3.0-or-later licence. */
 (() => {
-const VERSION = "0.4.8";
+const VERSION = "0.4.9";
 const esc = (v) => String(v ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const num = (v) => { const n = parseFloat(v); return Number.isFinite(n) ? n : null; };
+/* Home Assistant shows temperatures in the owner's unit, so compare in °C. */
+const toC = (v, unit) => (unit === "°F" ? (v - 32) / 1.8 : unit === "K" ? v - 273.15 : v);
+/* temp_warn is in °C. No drive limit is 90 °C or more, so a number that high was meant as °F. */
+const warnC = (cfg) => { const w = num(cfg.temp_warn) ?? 50; return w >= 90 ? toC(w, "°F") : w; };
 const fmt = (v, d = 1) => (v == null ? "–" : (+v).toFixed(d));
 const decSize = (b) => { if (!b) return ""; const t = b / 1e12; return t >= 1 ? `${Math.round(t)} TB` : `${Math.round(b / 1e9)} GB`; };
 const binSize = (b) => (b == null ? "–" : b >= 2 ** 40 ? `${(b / 2 ** 40).toFixed(1)} TiB` : `${(b / 2 ** 30).toFixed(0)} GiB`);
@@ -93,7 +97,7 @@ function readModel(hass, cfg) {
     host: (health && health.attributes.hostname) || cfg.name || deviceName || "NAS",
     version: health ? health.attributes.version : "", cpuModel: health ? health.attributes.model : "",
     memTotal: health ? health.attributes.memory_total : null, netSpeed: health ? health.attributes.net_speed : null, nics: health ? health.attributes.interfaces || [] : [],
-    boot, cpu: v("cpu_usage"), temp: v("cpu_temperature"), load: v("load"),
+    boot, cpu: v("cpu_usage"), temp: v("cpu_temperature"), tempUnit: roles.cpu_temperature?.attributes.unit_of_measurement || "°C", load: v("load"),
     memApps: v("memory_apps"), memCache: v("memory_cache"), memFree: v("memory_free"),
     down: v("net_down"), up: v("net_up"), alerts: v("alerts"),
     alertList: roles.alerts ? roles.alerts.attributes.alert_list || [] : [],
@@ -359,7 +363,7 @@ class NasBaysCard extends HTMLElement {
         : `<span class="tag">${esc(off ? t("no_data") : t("missing"))}</span><span class="vents"></span><span class="mono">${esc(serial.slice(-4))}</span>`}</button>`;
     }
     const icon = d.health === "ok" ? `<span class="led"></span>` : WARN_ICON;
-    const hot = d.temperature != null && d.temperature >= (this._cfg.temp_warn ?? 50) ? " hot" : "";
+    const hot = d.temperature != null && toC(d.temperature, d.unit_of_measurement) >= warnC(this._cfg) ? " hot" : "";
     const temp = `<span class="t${hot}">${d.temperature == null ? "–" : Math.round(d.temperature) + "°"}</span>`;
     const label = t("drive_aria", { s: d.serial, t: d.temperature ?? t("unknown"), h: d.health === "ok" ? t("healthy_w") : t("attention_w") });
     const inner = orient === "vertical"
@@ -416,7 +420,7 @@ class NasBaysCard extends HTMLElement {
     <div class="tiles">
       ${shown(cfg, "cpu") ? `<div class="tile"><h3>CPU</h3><div class="big">${fmt(m.cpu, 0)}<small>%</small></div>
         <div class="bar" role="img" aria-label="${esc(t("cpu_aria", { n: fmt(m.cpu, 0) }))}"><i style="width:${Math.min(100, m.cpu || 0)}%;background:var(--nb-a)"></i></div>
-        <div class="small">${m.temp != null ? `${fmt(m.temp, 0)}°C · ` : ""}${esc(t("load", { n: fmt(m.load, 2) }))}</div></div>` : ""}
+        <div class="small">${m.temp != null ? `${fmt(m.temp, 0)}${esc(m.tempUnit)} · ` : ""}${esc(t("load", { n: fmt(m.load, 2) }))}</div></div>` : ""}
       ${shown(cfg, "memory") ? `<div class="tile"><h3>${esc(t("memory"))}</h3><div class="big">${fmt(m.memApps)}<small> GiB</small></div>
         <div class="bar" role="img" aria-label="${esc(t("mem_aria", { t: fmt(total), a: fmt(m.memApps), c: fmt(m.memCache), f: fmt(m.memFree) }))}"><i style="width:${total ? ((m.memApps || 0) / total) * 100 : 0}%;background:var(--nb-a)"></i><i style="width:${total ? ((m.memCache || 0) / total) * 100 : 0}%;background:var(--nb-b)"></i></div>
         <div class="small">${esc(t("mem_line", { c: fmt(m.memCache), f: fmt(m.memFree), t: fmt(total) }))}</div></div>` : ""}
