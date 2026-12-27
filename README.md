@@ -77,6 +77,8 @@ Everything in the card's visual editor can also be set in YAML.
 | `fill` | `false` | Stretch the card to the bottom of the screen, for wall tablets. Not on phones |
 | `fill_bottom` | `16` | Gap in pixels to leave below the card when `fill` is on |
 | `pool_names` | none | Shorter names for the drive bays, such as `{ my-long-pool: data }` |
+| `text_size` | normal | Text size in the drive bays: `large` or `xlarge` |
+| `temp_unit` | Home Assistant's | Show temperatures in `C` or `F`. Only changes what the card shows |
 | `temp_warn` | `50` | Drive temperature shown in amber, in °C. A number of 90 or more is read as °F, such as `122` |
 | `scrub_warn_days` | `45` | Days since the last scrub before it's marked overdue |
 | `snapshot_warn_hours` | `48` | Hours since the last snapshot before Backups warns |
